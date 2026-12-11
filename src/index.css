@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #FAF8F3;
+  --color-beige: #F6F4EF;
+  --color-pure-white: #FFFFFF;
+  --color-rich-black: #0A0A0A;
+  --color-antique-gold: #B8963E;
+  --color-light-gold: #D4B45C;
+  --color-soft-gray: #6B6B6B;
+  --color-hairline: #E5E2DA;
+
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-editorial: "Playfair Display", Georgia, serif;
+  --font-sans: "Jost", system-ui, -apple-system, sans-serif;
+  --font-script: "Allura", cursive;
+  --font-urdu: "Noto Nastaliq Urdu", serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #FAF8F3;
+    color: #0A0A0A;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #FAF8F3;
+    color: #0A0A0A;
+  }
+
+  :focus-visible {
+    outline: 2px solid #B8963E;
+    outline-offset: 3px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
+.font-sans-luxury {
+  font-family: var(--font-sans);
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+.font-urdu {
+  font-family: var(--font-urdu);
+  line-height: 2.1;
+}
+
+[dir="rtl"] .urdu-prose {
+  font-family: var(--font-urdu);
+  line-height: 2.15;
+}
+
+[dir="rtl"] .urdu-heading {
+  font-family: var(--font-urdu);
+  line-height: 1.85;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-scroll-rtl {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 42s linear infinite;
+}
+
+[dir="rtl"] .animate-marquee {
+  animation: marquee-scroll-rtl 42s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+.outlined-serif {
+  color: transparent;
+  -webkit-text-stroke: 1px #B8963E;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  70% {
+    transform: scale(1.28);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.28);
+    opacity: 0;
+  }
+}
+
+.whatsapp-pulse-ring {
+  animation: pulse-ring 2.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee,
+  .whatsapp-pulse-ring {
+    animation: none !important;
+  }
+}
